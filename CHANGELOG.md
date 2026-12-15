@@ -1,3 +1,8 @@
+## Next
+
+* [#21](https://github.com/dblock/ARTiledImageView/pull/21): Upgrade to SDWebImage 5, requires iOS 9 or newer - [@lexuanquynh](https://github.com/lexuanquynh).
+* [#21](https://github.com/dblock/ARTiledImageView/pull/21): Pass the tiled image view, not a possibly released one, to `didDownloadTiledImage` - [@lexuanquynh](https://github.com/lexuanquynh).
+
 ## 1.2.2 (05/11/2014)
 
 * Use code from PSTCenteredScrollView for centering when scrolling out - (@orta)[http://github.com/orta]
