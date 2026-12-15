@@ -34,8 +34,7 @@ describe(@"centered zooming", ^{
             [vc.scrollView setMinimumZoomScale:0.01];
             [vc.scrollView setZoomScale:0.2 animated:NO];
 
-            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, (unsigned long) NULL), ^(void) {
-                [NSThread sleepForTimeInterval:2.0];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t) (2.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 expect(vc.view).to.haveValidSnapshotNamed(@"centered-zooming-displays-map");
                 done();
             });
@@ -48,8 +47,7 @@ describe(@"centered zooming", ^{
             [vc.scrollView setCenterOnZoomOut:NO];
             [vc.scrollView setZoomScale:0.2 animated:NO];
 
-            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, (unsigned long) NULL), ^(void) {
-                [NSThread sleepForTimeInterval:2.0];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t) (2.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 expect(vc.view).to.haveValidSnapshotNamed(@"top-aligned-zooming-displays-map");
                 done();
             });
@@ -64,8 +62,7 @@ describe(@"fits", ^{
         waitUntil(^(DoneCallback done) {
             [vc.scrollView zoomToFit:NO];
 
-            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, (unsigned long) NULL), ^(void) {
-                [NSThread sleepForTimeInterval:2.0];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t) (2.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 expect(vc.view).to.haveValidSnapshotNamed(@"fills vertically by default");
                 done();
             });
@@ -78,8 +75,7 @@ describe(@"fits", ^{
             [vc.scrollView setMaxMinZoomScalesForCurrentBounds];
             [vc.scrollView zoomToFit:NO];
 
-            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, (unsigned long) NULL), ^(void) {
-                [NSThread sleepForTimeInterval:2.0];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t) (2.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 expect(vc.view).to.haveValidSnapshotNamed(@"fills horizontally by default changing contentMode");
                 done();
             });

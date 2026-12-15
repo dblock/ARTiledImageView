@@ -1,13 +1,14 @@
 PODS:
-  - ARTiledImageView (1.2.0):
-    - SDWebImage/Core
-  - Expecta (1.0.5)
-  - "Expecta+Snapshots (2.0.0)":
+  - ARTiledImageView (1.2.2):
+    - SDWebImage/Core (~> 5.0)
+  - Expecta (1.0.6)
+  - "Expecta+Snapshots (3.1.1)":
     - Expecta (~> 1.0)
-    - FBSnapshotTestCase/Core (~> 2.0.3)
-  - FBSnapshotTestCase/Core (2.0.7)
-  - SDWebImage/Core (3.7.5)
-  - Specta (1.0.5)
+    - FBSnapshotTestCase/Core (~> 2.0)
+    - Specta (~> 1.0)
+  - FBSnapshotTestCase/Core (2.1.4)
+  - SDWebImage/Core (5.21.7)
+  - Specta (1.0.7)
 
 DEPENDENCIES:
   - ARTiledImageView (from `ARTiledImageView.podspec`)
@@ -17,7 +18,7 @@ DEPENDENCIES:
   - Specta
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  trunk:
     - Expecta
     - "Expecta+Snapshots"
     - FBSnapshotTestCase
@@ -29,13 +30,13 @@ EXTERNAL SOURCES:
     :path: ARTiledImageView.podspec
 
 SPEC CHECKSUMS:
-  ARTiledImageView: ddbd6bdd1f660fcd0156ada0229c0f3e226427d4
-  Expecta: e1c022fcd33910b6be89c291d2775b3fe27a89fe
-  "Expecta+Snapshots": 29b38dd695bc72a0ed2bea833937d78df41943ba
-  FBSnapshotTestCase: 7e85180d0d141a0cf472352edda7e80d7eaeb547
-  SDWebImage: 69c6303e3348fba97e03f65d65d4fbc26740f461
-  Specta: ac94d110b865115fe60ff2c6d7281053c6f8e8a2
+  ARTiledImageView: 062801371bf1a7eea8f77b6d3528821b1247dfd8
+  Expecta: 3b6bd90a64b9a1dcb0b70aa0e10a7f8f631667d5
+  "Expecta+Snapshots": dcff217eef506dabd6dfdc7864ea2da321fafbb8
+  FBSnapshotTestCase: 094f9f314decbabe373b87cc339bea235a63e07a
+  SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
+  Specta: 3e1bd89c3517421982dc4d1c992503e48bd5fe66
 
-PODFILE CHECKSUM: 03e80ea7e7a670be3fab7b0f8ae3406bf6578afe
+PODFILE CHECKSUM: 0cb92a82e1ba47c8475d11e1d3fbf8a42f88890f
 
-COCOAPODS: 1.5.3
+COCOAPODS: 1.17.0
