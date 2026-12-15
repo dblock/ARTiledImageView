@@ -116,6 +116,10 @@ git push origin my-feature-branch -f
 
 Go back to your pull request after a few minutes and see whether it passed muster with GitHub Actions. Everything should look green, otherwise fix issues and amend your commit as described above.
 
+#### Releasing
+
+See [RELEASING](RELEASING.md).
+
 #### Be Patient
 
 It's likely that your change will not be merged and that the nitpicky maintainers will ask you to do more, or fix seemingly benign problems. Hang on there!

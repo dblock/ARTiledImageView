@@ -1,4 +1,4 @@
-## Next
+## 2.0.0 (Next)
 
 * [#21](https://github.com/dblock/ARTiledImageView/pull/21): Upgrade to SDWebImage 5, requires iOS 9 or newer - [@lexuanquynh](https://github.com/lexuanquynh).
 * [#21](https://github.com/dblock/ARTiledImageView/pull/21): Pass the tiled image view, not a possibly released one, to `didDownloadTiledImage` - [@lexuanquynh](https://github.com/lexuanquynh).
@@ -8,6 +8,7 @@
 * [#26](https://github.com/dblock/ARTiledImageView/pull/26): Replace CocoaPods with Swift Package Manager, add `Package.swift`, and move the tests to XCTest and iOSSnapshotTestCase - [@dblock](https://github.com/dblock).
 * [#27](https://github.com/dblock/ARTiledImageView/pull/27): Default the tile size of the bundled data sources to 512 and don't draw with a zero tile size, [#4](https://github.com/dblock/ARTiledImageView/issues/4) - [@dblock](https://github.com/dblock).
 * [#28](https://github.com/dblock/ARTiledImageView/pull/28): Show a border and the rect of a tile in the Xcode Quick Look preview of an `ARTile`, [#3](https://github.com/dblock/ARTiledImageView/issues/3) - [@dblock](https://github.com/dblock).
+* [#29](https://github.com/dblock/ARTiledImageView/pull/29): Release with [swift-package-release](https://github.com/dblock/swift-package-release), and point the podspec at this repository - [@dblock](https://github.com/dblock).
 
 ## 1.2.2 (05/11/2014)
 
