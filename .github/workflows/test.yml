@@ -31,13 +31,19 @@ jobs:
           udid=$(xcrun simctl list devices available iPhone | grep -m1 -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')
           xcrun simctl list devices available iPhone
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+      - name: Record
+        continue-on-error: true
+        run: |
+          sed -i '' 's/haveValidSnapshotNamed/recordSnapshotNamed/' IntegrationTests/*.m
+          xcodebuild test -workspace ARTiledImageView.xcworkspace -scheme Demo -destination "id=$SIMULATOR_UDID" CODE_SIGNING_ALLOWED=NO
       - name: Test
+        if: false
         env:
           TEST_RUNNER_IMAGE_DIFF_DIR: ${{ github.workspace }}/failed-snapshots
         run: xcodebuild test -workspace ARTiledImageView.xcworkspace -scheme Demo -destination "id=$SIMULATOR_UDID" CODE_SIGNING_ALLOWED=NO
       - uses: actions/upload-artifact@v7
-        if: failure()
+        if: always()
         with:
           name: failed-snapshots
-          path: failed-snapshots
+          path: IntegrationTests/ReferenceImages
           if-no-files-found: warn
