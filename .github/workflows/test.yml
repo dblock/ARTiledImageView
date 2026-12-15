@@ -1,0 +1,43 @@
+name: Test
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test (${{ matrix.entry.xcode }})
+    runs-on: ${{ matrix.entry.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        entry:
+          - { os: macos-26, xcode: '26' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - uses: actions/cache@v6
+        with:
+          path: Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('Podfile.lock') }}
+      - run: bundle exec pod install
+      - name: Select simulator
+        run: |
+          udid=$(xcrun simctl list devices available iPhone | grep -m1 -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')
+          xcrun simctl list devices available iPhone
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+      - name: Test
+        env:
+          TEST_RUNNER_IMAGE_DIFF_DIR: ${{ github.workspace }}/failed-snapshots
+        run: xcodebuild test -workspace ARTiledImageView.xcworkspace -scheme Demo -destination "id=$SIMULATOR_UDID" CODE_SIGNING_ALLOWED=NO
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failed-snapshots
+          path: failed-snapshots
+          if-no-files-found: warn

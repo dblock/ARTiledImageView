@@ -1,4 +1,5 @@
 workspace 'ARTiledImageView'
+platform :ios, '12.0'
 inhibit_all_warnings!
 
 target "Demo" do
