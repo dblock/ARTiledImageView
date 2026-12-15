@@ -2,18 +2,20 @@
 //  ARMasterViewControllerTests.m
 //  ARTiledImageView
 //
-//  Created by Daniel Doubrovkine on 3/15/14.
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
 #import "ARMasterViewController.h"
 
-SpecBegin(ARMasterViewController)
+@interface ARMasterViewControllerTests : XCTestCase
+@end
 
-pending(@"displays the master menu", ^{
+@implementation ARMasterViewControllerTests
+
+- (void)testDisplaysTheMasterMenu
+{
     ARMasterViewController *vc = [[ARMasterViewController alloc] initWithNibName:@"ARMasterViewController" bundle:nil];
-    expect(vc.view).willNot.beNil();
-    expect(vc.view).to.haveValidSnapshotNamed(@"default");
-});
+    XCTAssertNotNil(vc.view);
+}
 
-SpecEnd
+@end

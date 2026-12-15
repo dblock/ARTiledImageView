@@ -1,8 +1,6 @@
 # ARTiledImageView
 
-[![Build Status](https://travis-ci.org/dblock/ARTiledImageView.png?branch=master)](https://travis-ci.org/dblock/ARTiledImageView)
-[![Version](http://cocoapod-badges.herokuapp.com/v/ARTiledImageView/badge.png)](http://cocoadocs.org/docsets/ARTiledImageView)
-[![Platform](http://cocoapod-badges.herokuapp.com/p/ARTiledImageView/badge.png)](http://cocoadocs.org/docsets/ARTiledImageView)
+[![Test](https://github.com/dblock/ARTiledImageView/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/ARTiledImageView/actions/workflows/test.yml)
 
 ## Demo
 
@@ -47,25 +45,35 @@ sv.displayTileBorders = NO;
 
 ## Tiles and Data Sources
 
-A typical organization for deep zoom map tiles consists of a folder for each zoom level and individual JPG files for each tile. You can see an example of such files [here](Tiles/SenoraSabasaGarcia/tiles). ARTiledImageView comes with a local [ARLocalTiledImageDataSource](Classes/ARLocalTiledImageDataSource.h), which retrieves tile files from local storage, and a remote [ARWebTiledImageDataSource](Classes/ARWebTiledImageDataSource.h) data source, which retrieves map tiles from a remote URL and stores them in *Library/Caches* (NSCachesDirectory).
+A typical organization for deep zoom map tiles consists of a folder for each zoom level and individual JPG files for each tile. You can see an example of such files [here](Tiles/SenoraSabasaGarcia/tiles). ARTiledImageView comes with a local [ARLocalTiledImageDataSource](Sources/ARTiledImageView/include/ARTiledImageView/ARLocalTiledImageDataSource.h), which retrieves tile files from local storage, and a remote [ARWebTiledImageDataSource](Sources/ARTiledImageView/include/ARTiledImageView/ARWebTiledImageDataSource.h) data source, which retrieves map tiles from a remote URL and stores them in *Library/Caches* (NSCachesDirectory).
 
 You can generate tiles using [dzt](https://github.com/dblock/dzt) or any other tool listed with the [OpenSeadragon](http://openseadragon.github.io/examples/creating-zooming-images) project.
 
 ## Installation
 
-ARTiledImageView is available through [CocoaPods](http://cocoapods.org), to install it simply add the following line to your Podfile:
+Add the package to your project in Xcode with File, Add Package Dependencies, using the URL below.
 
-    pod "ARTiledImageView"
+```text
+https://github.com/dblock/ARTiledImageView
+```
 
-## Testing
+Or add it to the dependencies of your `Package.swift`.
 
-Try it out with CocoaPods also,
+```swift
+.package(url: "https://github.com/dblock/ARTiledImageView.git", from: "1.3.0")
+```
 
-    pod try "ARTiledImageView"
+Then import the headers.
+
+```objc
+#import <ARTiledImageView/ARTiledImageScrollView.h>
+```
+
+ARTiledImageView requires iOS 12 or newer. CocoaPods trunk is read-only, so new versions are not published there, but a podspec remains for projects that point CocoaPods at this repository.
 
 ## Credits
 
-ARTiledImageView was originally written by [@orta](https://github.com/orta), with contributions from [@speednoisemovement](https://github.com/speednoisemovement) and [@dblock](https://github.com/dblock). Some of the implementation in [ARTiledImageScrollView](Classes/ARTiledImageScrollView.m) comes from [NAMapKit](https://github.com/neilang/NAMapKit).
+ARTiledImageView was originally written by [@orta](https://github.com/orta), with contributions from [@speednoisemovement](https://github.com/speednoisemovement) and [@dblock](https://github.com/dblock). Some of the implementation in [ARTiledImageScrollView](Sources/ARTiledImageView/ARTiledImageScrollView.m) comes from [NAMapKit](https://github.com/neilang/NAMapKit).
 
 ## Copyright & License
 

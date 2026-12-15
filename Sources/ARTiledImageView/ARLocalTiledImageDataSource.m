@@ -6,8 +6,8 @@
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARLocalTiledImageDataSource.h"
-#import "ARTiledImageView.h"
+#import <ARTiledImageView/ARLocalTiledImageDataSource.h>
+#import <ARTiledImageView/ARTiledImageView.h>
 
 @implementation ARLocalTiledImageDataSource
 

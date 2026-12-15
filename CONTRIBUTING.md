@@ -23,23 +23,9 @@ git pull upstream master
 git checkout -b my-feature-branch
 ```
 
-#### Pod and Bundle Install
+#### Open the Project
 
-Install CocoaPods via Ruby Bundler.
-
-```
-bundle install
-```
-
-Install dependencies via CocoaPods,
-
-```
-pod install
-```
-
-#### Open Workspace
-
-Open the ARTiledImageView.xcworkspace workspace in XCode.
+Open `Demo.xcodeproj` in Xcode. Swift Package Manager fetches the dependencies, there is nothing else to install.
 
 #### Write Tests
 
@@ -55,11 +41,17 @@ Make sure that you can build the project and run all tests successfully.
 
 You may want to run tests on the command line.
 
+```sh
+xcodebuild test -project Demo.xcodeproj -scheme Demo -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
-brew install xctool
-open -a iPhone\ Simulator
-xctool -workspace ARTiledImageView.xcworkspace -scheme Demo -sdk iphonesimulator build test
+
+Snapshot tests compare against the images in `IntegrationTests/ReferenceImages`, which are rendered on an iPhone 17 Pro simulator at 3x. Rendering differs between devices and iOS versions, so record references on that device. To record, set `RECORD_SNAPSHOTS`. Recording makes the snapshot tests fail on purpose, so check the images and run the tests again without it.
+
+```sh
+TEST_RUNNER_RECORD_SNAPSHOTS=1 xcodebuild test -project Demo.xcodeproj -scheme Demo -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
+
+Without a local Xcode, run the Test workflow manually from the Actions tab with Record snapshot references checked, and download the `reference-images` artifact.
 
 #### Write Documentation
 
@@ -122,7 +114,7 @@ git push origin my-feature-branch -f
 
 #### Check on Your Pull Request
 
-Go back to your pull request after a few minutes and see whether it passed muster with Travis-CI. Everything should look green, otherwise fix issues and amend your commit as described above.
+Go back to your pull request after a few minutes and see whether it passed muster with GitHub Actions. Everything should look green, otherwise fix issues and amend your commit as described above.
 
 #### Be Patient
 

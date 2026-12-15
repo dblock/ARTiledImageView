@@ -2,48 +2,56 @@
 //  ARLocalTiledImageDataSourceTests.m
 //  ARTiledImageView
 //
-//  Created by Daniel Doubrovkine on 3/15/14.
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARLocalTiledImageDataSource.h"
+#import <ARTiledImageView/ARLocalTiledImageDataSource.h>
 
-SpecBegin(ARLocalTiledImageDataSourceTests)
+@interface ARLocalTiledImageDataSourceTests : XCTestCase
+@property (nonatomic, strong) ARLocalTiledImageDataSource *ds;
+@end
 
-__block ARLocalTiledImageDataSource *ds = nil;
+@implementation ARLocalTiledImageDataSourceTests
 
-beforeEach(^{
-    ds = [[ARLocalTiledImageDataSource alloc] init];
-    ds.maxTiledHeight = 5389;
-    ds.maxTiledWidth = 5000;
-    ds.minTileLevel = 11;
-    ds.maxTileLevel = 13;
-    ds.tileSize = 512;
-    ds.tileFormat = @"jpg";
-    ds.tileBasePath = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"Tiles/Armory2014/tiles"];
-});
+- (void)setUp
+{
+    [super setUp];
+    self.ds = [[ARLocalTiledImageDataSource alloc] init];
+    self.ds.maxTiledHeight = 5389;
+    self.ds.maxTiledWidth = 5000;
+    self.ds.minTileLevel = 11;
+    self.ds.maxTileLevel = 13;
+    self.ds.tileSize = 512;
+    self.ds.tileFormat = @"jpg";
+    self.ds.tileBasePath = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"Tiles/Armory2014/tiles"];
+}
 
-it(@"tiledImageView:imageTileForLevel:level:x:y:", ^{
+- (void)testImageTileForLevel
+{
     // tile level doesn't exist
-    expect([ds tiledImageView:nil imageTileForLevel:5 x:1 y:2]).to.beNil();
+    XCTAssertNil([self.ds tiledImageView:nil imageTileForLevel:5 x:1 y:2]);
     // tile level exists
-    expect([ds tiledImageView:nil imageTileForLevel:12 x:1 y:2]).to.beKindOf([UIImage class]);
-});
+    XCTAssertTrue([[self.ds tiledImageView:nil imageTileForLevel:12 x:1 y:2] isKindOfClass:[UIImage class]]);
+}
 
-it(@"imageSizeForImageView:", ^{
-    expect([ds imageSizeForImageView:nil]).to.equal(CGSizeMake(5000, 5389));
-});
+- (void)testImageSize
+{
+    XCTAssertTrue(CGSizeEqualToSize([self.ds imageSizeForImageView:nil], CGSizeMake(5000, 5389)));
+}
 
-it(@"tileSizeForImageView:", ^{
-    expect([ds tileSizeForImageView:nil]).to.equal(CGSizeMake(512, 512));
-});
+- (void)testTileSize
+{
+    XCTAssertTrue(CGSizeEqualToSize([self.ds tileSizeForImageView:nil], CGSizeMake(512, 512)));
+}
 
-it(@"minimumImageZoomLevelForImageView:", ^{
-    expect([ds minimumImageZoomLevelForImageView:nil]).to.equal(11);
-});
+- (void)testMinimumImageZoomLevel
+{
+    XCTAssertEqual([self.ds minimumImageZoomLevelForImageView:nil], 11);
+}
 
-it(@"maximumImageZoomLevelForImageView:", ^{
-    expect([ds maximumImageZoomLevelForImageView:nil]).to.equal(13);
-});
+- (void)testMaximumImageZoomLevel
+{
+    XCTAssertEqual([self.ds maximumImageZoomLevelForImageView:nil], 13);
+}
 
-SpecEnd
+@end

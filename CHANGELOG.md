@@ -5,6 +5,7 @@
 * [#20](https://github.com/dblock/ARTiledImageView/pull/20), [#19](https://github.com/dblock/ARTiledImageView/issues/19): Read the tile size and bounds without touching UIKit from the tiled layer's background drawing threads - [@orta](https://github.com/orta).
 * [#22](https://github.com/dblock/ARTiledImageView/pull/22): Replace Travis CI with GitHub Actions - [@dblock](https://github.com/dblock).
 * [#25](https://github.com/dblock/ARTiledImageView/pull/25): Require iOS 12 or newer, the oldest iOS that current Xcode builds for - [@dblock](https://github.com/dblock).
+* [#26](https://github.com/dblock/ARTiledImageView/pull/26): Replace CocoaPods with Swift Package Manager, add `Package.swift`, and move the tests to XCTest and iOSSnapshotTestCase - [@dblock](https://github.com/dblock).
 
 ## 1.2.2 (05/11/2014)
 
