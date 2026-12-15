@@ -4,6 +4,7 @@
 * [#21](https://github.com/dblock/ARTiledImageView/pull/21): Pass the tiled image view, not a possibly released one, to `didDownloadTiledImage` - [@lexuanquynh](https://github.com/lexuanquynh).
 * [#20](https://github.com/dblock/ARTiledImageView/pull/20), [#19](https://github.com/dblock/ARTiledImageView/issues/19): Read the tile size and bounds without touching UIKit from the tiled layer's background drawing threads - [@orta](https://github.com/orta).
 * [#22](https://github.com/dblock/ARTiledImageView/pull/22): Replace Travis CI with GitHub Actions - [@dblock](https://github.com/dblock).
+* [#23](https://github.com/dblock/ARTiledImageView/pull/23): Fix `ARTiledImageScrollView` starting zoomed in instead of fitting the image, [#15](https://github.com/dblock/ARTiledImageView/issues/15), [#17](https://github.com/dblock/ARTiledImageView/issues/17) - [@dblock](https://github.com/dblock).
 
 ## 1.2.2 (05/11/2014)
 

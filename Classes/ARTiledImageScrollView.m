@@ -41,6 +41,11 @@ const CGFloat ARTiledImageScrollViewDefaultZoomStep = 1.5;
     self.delegate = self;
     self.centerOnZoomOut = YES;
 
+    // Start with the whole image visible, instead of zoomed in at its full size.
+    if (self.minimumZoomScale > 0) {
+        self.zoomScale = self.minimumZoomScale;
+    }
+
     UITapGestureRecognizer *doubleTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleDoubleTap:)];
     [doubleTap setNumberOfTapsRequired:2];
     [self addGestureRecognizer:doubleTap];
