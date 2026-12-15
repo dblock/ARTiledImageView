@@ -30,7 +30,7 @@ EXTERNAL SOURCES:
     :path: ARTiledImageView.podspec
 
 SPEC CHECKSUMS:
-  ARTiledImageView: 062801371bf1a7eea8f77b6d3528821b1247dfd8
+  ARTiledImageView: 6c037a3b2cf3c80d97347d5ce455e869fa754b9f
   Expecta: 3b6bd90a64b9a1dcb0b70aa0e10a7f8f631667d5
   "Expecta+Snapshots": dcff217eef506dabd6dfdc7864ea2da321fafbb8
   FBSnapshotTestCase: 094f9f314decbabe373b87cc339bea235a63e07a
