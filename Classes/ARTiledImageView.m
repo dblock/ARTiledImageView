@@ -167,13 +167,13 @@
         }
 
         id <SDWebImageOperation> operation = nil;
-        operation = [SDWebImageManager.sharedManager downloadWithURL:tileURL options:0 progress:nil completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, BOOL finished) {
+        operation = [SDWebImageManager.sharedManager loadImageWithURL:tileURL options:0 progress:nil completed:^(UIImage *image, NSData *data, NSError *error, SDImageCacheType cacheType, BOOL finished, NSURL *imageURL) {
             if (!wself || !finished) {
                 return;
             }
 
             if (error) {
-                // TODO: we want to mke sure this doesn't happen multiple times
+                // TODO: we want to make sure this doesn't happen multiple times
                 [wself performSelector:_cmd withObject:urls afterDelay:1];
                 return;
             }
@@ -198,7 +198,7 @@
                     [sself.tileCache setObject:tile forKey:tileCacheKey cost:cost];
 
                     if ([sself.dataSource respondsToSelector:@selector(tiledImageView:didDownloadTiledImage:atURL:)]) {
-                        [sself.dataSource tiledImageView:self didDownloadTiledImage:image atURL:tileURL];
+                        [sself.dataSource tiledImageView:sself didDownloadTiledImage:image atURL:tileURL];
                     }
                 }
 
