@@ -6,7 +6,7 @@
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARTile.h"
+#import <ARTiledImageView/ARTile.h>
 
 @implementation ARTile
 

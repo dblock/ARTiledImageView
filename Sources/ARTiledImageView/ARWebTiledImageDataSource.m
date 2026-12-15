@@ -6,8 +6,8 @@
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARWebTiledImageDataSource.h"
-#import "ARTiledImageView.h"
+#import <ARTiledImageView/ARWebTiledImageDataSource.h>
+#import <ARTiledImageView/ARTiledImageView.h>
 
 @implementation ARWebTiledImageDataSource
 

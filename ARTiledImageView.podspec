@@ -11,7 +11,8 @@ Pod::Spec.new do |s|
   s.social_media_url = 'https://twitter.com/dblockdotorg'
   s.platform         = :ios, '12.0'
   s.requires_arc     = true
-  s.source_files     = 'Classes'
+  s.source_files     = 'Sources/ARTiledImageView/**/*.{h,m}'
+  s.public_header_files = 'Sources/ARTiledImageView/include/ARTiledImageView/*.h'
   s.frameworks       = 'Foundation', 'UIKit', 'CoreGraphics'
   s.dependency         'SDWebImage/Core', '~> 5.0'
 end

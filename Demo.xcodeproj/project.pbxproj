@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		062C37FA2B7A134C2CD81CE7 /* libPods-IntegrationTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BB78FF8232289E4004B5E0CC /* libPods-IntegrationTests.a */; };
 		3C7F86CD18CE609200F7091A /* ARTiledImageDemoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3C7F86CC18CE609200F7091A /* ARTiledImageDemoViewController.m */; };
 		3CB0E6D718C8B9E2009CE8DB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CB0E6D618C8B9E2009CE8DB /* Foundation.framework */; };
 		3CB0E6D918C8B9E2009CE8DB /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CB0E6D818C8B9E2009CE8DB /* CoreGraphics.framework */; };
@@ -30,13 +29,15 @@
 		3CB8E5C118D629C00023AB71 /* ARLocalTiledImageDataSourceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 3CB8E5C018D629C00023AB71 /* ARLocalTiledImageDataSourceTests.m */; };
 		3CBB03AF192BD83800689F89 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = 3CBB03A9192BD83800689F89 /* CHANGELOG.md */; };
 		3CBB03B0192BD83800689F89 /* CONTRIBUTING.md in Resources */ = {isa = PBXBuildFile; fileRef = 3CBB03AA192BD83800689F89 /* CONTRIBUTING.md */; };
-		3CBB03B1192BD83800689F89 /* Gemfile in Resources */ = {isa = PBXBuildFile; fileRef = 3CBB03AB192BD83800689F89 /* Gemfile */; };
 		3CBB03B2192BD83800689F89 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 3CBB03AC192BD83800689F89 /* LICENSE */; };
-		3CBB03B3192BD83800689F89 /* Podfile in Resources */ = {isa = PBXBuildFile; fileRef = 3CBB03AD192BD83800689F89 /* Podfile */; };
 		3CBB03B4192BD83800689F89 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 3CBB03AE192BD83800689F89 /* README.md */; };
+		518372A527B1656A1050C2CA /* iOSSnapshotTestCase in Frameworks */ = {isa = PBXBuildFile; productRef = 3CF39EB131B2908BF103F172 /* iOSSnapshotTestCase */; };
 		5EA9D66C199CBFF5008CF9C7 /* ARTiledImageViewTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5EA9D66B199CBFF5008CF9C7 /* ARTiledImageViewTests.m */; };
-		60893D66196EDFD3009C23E8 /* ARTiledImageScrollViewSpec.m in Sources */ = {isa = PBXBuildFile; fileRef = 60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewSpec.m */; };
-		F7C9DFFC886CA938469449B8 /* libPods-Demo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 279FD81F012300F376DED6AD /* libPods-Demo.a */; };
+		60893D66196EDFD3009C23E8 /* ARTiledImageScrollViewTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewTests.m */; };
+		739F4D67CA1A8A0A2B1BC36A /* ARTiledImageView in Frameworks */ = {isa = PBXBuildFile; productRef = 5A61EC1DAD89160251815DEC /* ARTiledImageView */; };
+		85AA4A9C3C789568096863B0 /* ARTiledImageView in Frameworks */ = {isa = PBXBuildFile; productRef = E7808B03C0D114EAAD808BB9 /* ARTiledImageView */; };
+		8E473D38C8574710A7F587E1 /* ARSnapshotTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 3FCA137A9F424A019346ECAB /* ARSnapshotTestCase.m */; };
+		FAC20C2152A2ECF619E8865C /* ARStubTileURLProtocol.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C71721ADD26EB06607E8BE /* ARStubTileURLProtocol.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,8 +51,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		08B337A588890CA29C9AD5C9 /* Pods-IntegrationTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IntegrationTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-IntegrationTests/Pods-IntegrationTests.release.xcconfig"; sourceTree = "<group>"; };
-		279FD81F012300F376DED6AD /* libPods-Demo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Demo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		01C71721ADD26EB06607E8BE /* ARStubTileURLProtocol.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ARStubTileURLProtocol.m; sourceTree = "<group>"; };
 		3C7F86CB18CE609200F7091A /* ARTiledImageDemoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ARTiledImageDemoViewController.h; sourceTree = "<group>"; };
 		3C7F86CC18CE609200F7091A /* ARTiledImageDemoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageDemoViewController.m; sourceTree = "<group>"; };
 		3CB0E6D318C8B9E2009CE8DB /* Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Demo.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,19 +80,15 @@
 		3CB8E5C018D629C00023AB71 /* ARLocalTiledImageDataSourceTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARLocalTiledImageDataSourceTests.m; sourceTree = "<group>"; };
 		3CBB03A9192BD83800689F89 /* CHANGELOG.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CHANGELOG.md; sourceTree = "<group>"; };
 		3CBB03AA192BD83800689F89 /* CONTRIBUTING.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CONTRIBUTING.md; sourceTree = "<group>"; };
-		3CBB03AB192BD83800689F89 /* Gemfile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Gemfile; sourceTree = "<group>"; };
 		3CBB03AC192BD83800689F89 /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
-		3CBB03AD192BD83800689F89 /* Podfile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Podfile; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		3CBB03AE192BD83800689F89 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
+		3FCA137A9F424A019346ECAB /* ARSnapshotTestCase.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ARSnapshotTestCase.m; sourceTree = "<group>"; };
+		48CE16ED797267003BF3F3D3 /* ARStubTileURLProtocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = ARStubTileURLProtocol.h; sourceTree = "<group>"; };
 		5EA9D66B199CBFF5008CF9C7 /* ARTiledImageViewTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageViewTests.m; sourceTree = "<group>"; };
 		60893D64196EABB0009C23E8 /* ARTiledImageView.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = ARTiledImageView.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewSpec.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageScrollViewSpec.m; sourceTree = "<group>"; };
+		60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageScrollViewTests.m; sourceTree = "<group>"; };
 		60A4AF9F20E3E30C009CA06F /* ARTiledImageView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ARTiledImageView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		61E8D311677B7C1F0FF4CC10 /* Pods-IntegrationTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IntegrationTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-IntegrationTests/Pods-IntegrationTests.debug.xcconfig"; sourceTree = "<group>"; };
-		6EEC3904F6FF578E5A14E56A /* Pods.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		984BC608B077E4D5CFEEA408 /* Pods-Demo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Demo.release.xcconfig"; path = "Pods/Target Support Files/Pods-Demo/Pods-Demo.release.xcconfig"; sourceTree = "<group>"; };
-		BB78FF8232289E4004B5E0CC /* libPods-IntegrationTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IntegrationTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D474716A08FF3B67E7331A22 /* Pods-Demo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Demo.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Demo/Pods-Demo.debug.xcconfig"; sourceTree = "<group>"; };
+		C76640D47EBC45ABDE45CA80 /* ARSnapshotTestCase.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = ARSnapshotTestCase.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,7 +99,7 @@
 				3CB0E6D918C8B9E2009CE8DB /* CoreGraphics.framework in Frameworks */,
 				3CB0E6DB18C8B9E2009CE8DB /* UIKit.framework in Frameworks */,
 				3CB0E6D718C8B9E2009CE8DB /* Foundation.framework in Frameworks */,
-				F7C9DFFC886CA938469449B8 /* libPods-Demo.a in Frameworks */,
+				85AA4A9C3C789568096863B0 /* ARTiledImageView in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -114,7 +110,8 @@
 				3CB0E6F618C8B9E2009CE8DB /* XCTest.framework in Frameworks */,
 				3CB0E6F818C8B9E3009CE8DB /* UIKit.framework in Frameworks */,
 				3CB0E6F718C8B9E2009CE8DB /* Foundation.framework in Frameworks */,
-				062C37FA2B7A134C2CD81CE7 /* libPods-IntegrationTests.a in Frameworks */,
+				739F4D67CA1A8A0A2B1BC36A /* ARTiledImageView in Frameworks */,
+				518372A527B1656A1050C2CA /* iOSSnapshotTestCase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -130,12 +127,9 @@
 				3CB0E6D418C8B9E2009CE8DB /* Products */,
 				3CBB03A9192BD83800689F89 /* CHANGELOG.md */,
 				3CBB03AA192BD83800689F89 /* CONTRIBUTING.md */,
-				3CBB03AB192BD83800689F89 /* Gemfile */,
 				3CBB03AC192BD83800689F89 /* LICENSE */,
-				3CBB03AD192BD83800689F89 /* Podfile */,
 				3CBB03AE192BD83800689F89 /* README.md */,
 				60893D64196EABB0009C23E8 /* ARTiledImageView.podspec */,
-				84986D07112CC426815B81BF /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -156,9 +150,6 @@
 				3CB0E6D818C8B9E2009CE8DB /* CoreGraphics.framework */,
 				3CB0E6DA18C8B9E2009CE8DB /* UIKit.framework */,
 				3CB0E6F518C8B9E2009CE8DB /* XCTest.framework */,
-				6EEC3904F6FF578E5A14E56A /* Pods.framework */,
-				279FD81F012300F376DED6AD /* libPods-Demo.a */,
-				BB78FF8232289E4004B5E0CC /* libPods-IntegrationTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -199,8 +190,12 @@
 				3CB8E36518D4DEA40023AB71 /* ARWebTiledImageDataSourceTests.m */,
 				3CB0E6FC18C8B9E3009CE8DB /* Supporting Files */,
 				3CB8E5C018D629C00023AB71 /* ARLocalTiledImageDataSourceTests.m */,
-				60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewSpec.m */,
+				60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewTests.m */,
 				5EA9D66B199CBFF5008CF9C7 /* ARTiledImageViewTests.m */,
+				3FCA137A9F424A019346ECAB /* ARSnapshotTestCase.m */,
+				01C71721ADD26EB06607E8BE /* ARStubTileURLProtocol.m */,
+				C76640D47EBC45ABDE45CA80 /* ARSnapshotTestCase.h */,
+				48CE16ED797267003BF3F3D3 /* ARStubTileURLProtocol.h */,
 			);
 			path = IntegrationTests;
 			sourceTree = "<group>";
@@ -215,17 +210,6 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		84986D07112CC426815B81BF /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				D474716A08FF3B67E7331A22 /* Pods-Demo.debug.xcconfig */,
-				984BC608B077E4D5CFEEA408 /* Pods-Demo.release.xcconfig */,
-				61E8D311677B7C1F0FF4CC10 /* Pods-IntegrationTests.debug.xcconfig */,
-				08B337A588890CA29C9AD5C9 /* Pods-IntegrationTests.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -233,17 +217,18 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3CB0E70518C8B9E3009CE8DB /* Build configuration list for PBXNativeTarget "Demo" */;
 			buildPhases = (
-				104B2AA7560EF77151919278 /* [CP] Check Pods Manifest.lock */,
 				3CB0E6CF18C8B9E2009CE8DB /* Sources */,
 				3CB0E6D018C8B9E2009CE8DB /* Frameworks */,
 				3CB0E6D118C8B9E2009CE8DB /* Resources */,
-				600E977170E77DF55A4704CC /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = Demo;
+			packageProductDependencies = (
+				E7808B03C0D114EAAD808BB9 /* ARTiledImageView */,
+			);
 			productName = Demo;
 			productReference = 3CB0E6D318C8B9E2009CE8DB /* Demo.app */;
 			productType = "com.apple.product-type.application";
@@ -252,7 +237,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3CB0E70818C8B9E3009CE8DB /* Build configuration list for PBXNativeTarget "IntegrationTests" */;
 			buildPhases = (
-				936273B4489DABC5C3486BC0 /* [CP] Check Pods Manifest.lock */,
 				3CB0E6F018C8B9E2009CE8DB /* Sources */,
 				3CB0E6F118C8B9E2009CE8DB /* Frameworks */,
 				3CB0E6F218C8B9E2009CE8DB /* Resources */,
@@ -263,6 +247,10 @@
 				3CB0E6FA18C8B9E3009CE8DB /* PBXTargetDependency */,
 			);
 			name = IntegrationTests;
+			packageProductDependencies = (
+				5A61EC1DAD89160251815DEC /* ARTiledImageView */,
+				3CF39EB131B2908BF103F172 /* iOSSnapshotTestCase */,
+			);
 			productName = IntegrationTests;
 			productReference = 3CB0E6F418C8B9E2009CE8DB /* IntegrationTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -291,6 +279,10 @@
 				Base,
 			);
 			mainGroup = 3CB0E6CA18C8B9E2009CE8DB;
+			packageReferences = (
+				8979FB46885BA5A0098A65C0 /* XCLocalSwiftPackageReference "." */,
+				889A3FA1DA8E2D84439D9D38 /* XCRemoteSwiftPackageReference "ios-snapshot-test-case" */,
+			);
 			productRefGroup = 3CB0E6D418C8B9E2009CE8DB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -313,8 +305,6 @@
 				3CBB03B0192BD83800689F89 /* CONTRIBUTING.md in Resources */,
 				3CB0E6E118C8B9E2009CE8DB /* InfoPlist.strings in Resources */,
 				3CB8E5BD18D6239C0023AB71 /* Tiles in Resources */,
-				3CBB03B3192BD83800689F89 /* Podfile in Resources */,
-				3CBB03B1192BD83800689F89 /* Gemfile in Resources */,
 				3CB0E72A18C8BC62009CE8DB /* ARMasterViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -329,63 +319,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		104B2AA7560EF77151919278 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Demo-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		600E977170E77DF55A4704CC /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Demo/Pods-Demo-resources.sh",
-				"${PODS_CONFIGURATION_BUILD_DIR}/SDWebImage/SDWebImage.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SDWebImage.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Demo/Pods-Demo-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		936273B4489DABC5C3486BC0 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-IntegrationTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		3CB0E6CF18C8B9E2009CE8DB /* Sources */ = {
@@ -405,10 +338,12 @@
 			files = (
 				3CB8E36718D4DEA40023AB71 /* ARTiledImageViewControllerTests.m in Sources */,
 				3CB8E5C118D629C00023AB71 /* ARLocalTiledImageDataSourceTests.m in Sources */,
-				60893D66196EDFD3009C23E8 /* ARTiledImageScrollViewSpec.m in Sources */,
+				60893D66196EDFD3009C23E8 /* ARTiledImageScrollViewTests.m in Sources */,
 				3CB8E36618D4DEA40023AB71 /* ARMasterViewControllerTests.m in Sources */,
 				5EA9D66C199CBFF5008CF9C7 /* ARTiledImageViewTests.m in Sources */,
 				3CB8E36818D4DEA40023AB71 /* ARWebTiledImageDataSourceTests.m in Sources */,
+				8E473D38C8574710A7F587E1 /* ARSnapshotTestCase.m in Sources */,
+				FAC20C2152A2ECF619E8865C /* ARStubTileURLProtocol.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -522,10 +457,10 @@
 		};
 		3CB0E70618C8B9E3009CE8DB /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D474716A08FF3B67E7331A22 /* Pods-Demo.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CLANG_ENABLE_MODULES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SYSTEM_APPS_DIR)/Reveal.app/Contents/SharedSupport/iOS-Libraries",
@@ -541,10 +476,10 @@
 		};
 		3CB0E70718C8B9E3009CE8DB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 984BC608B077E4D5CFEEA408 /* Pods-Demo.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CLANG_ENABLE_MODULES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SYSTEM_APPS_DIR)/Reveal.app/Contents/SharedSupport/iOS-Libraries",
@@ -560,9 +495,9 @@
 		};
 		3CB0E70918C8B9E3009CE8DB /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 61E8D311677B7C1F0FF4CC10 /* Pods-IntegrationTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Demo.app/Demo";
+				CLANG_ENABLE_MODULES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -571,9 +506,8 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "IntegrationTests/IntegrationTests-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"FB_REFERENCE_IMAGE_DIR=\"\\\"$(SOURCE_ROOT)/IntegrationTests/ReferenceImages\\\"\"",
-					"DEBUG=1",
 					"$(inherited)",
+					"FB_REFERENCE_IMAGE_DIR=\"\\\"$(SRCROOT)/IntegrationTests/ReferenceImages\\\"\"",
 				);
 				INFOPLIST_FILE = "IntegrationTests/IntegrationTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -584,9 +518,9 @@
 		};
 		3CB0E70A18C8B9E3009CE8DB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 08B337A588890CA29C9AD5C9 /* Pods-IntegrationTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Demo.app/Demo";
+				CLANG_ENABLE_MODULES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -594,7 +528,10 @@
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "IntegrationTests/IntegrationTests-Prefix.pch";
-				GCC_PREPROCESSOR_DEFINITIONS = "";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"FB_REFERENCE_IMAGE_DIR=\"\\\"$(SRCROOT)/IntegrationTests/ReferenceImages\\\"\"",
+				);
 				INFOPLIST_FILE = "IntegrationTests/IntegrationTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
@@ -633,6 +570,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8979FB46885BA5A0098A65C0 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		889A3FA1DA8E2D84439D9D38 /* XCRemoteSwiftPackageReference "ios-snapshot-test-case" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/uber/ios-snapshot-test-case.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3CF39EB131B2908BF103F172 /* iOSSnapshotTestCase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 889A3FA1DA8E2D84439D9D38 /* XCRemoteSwiftPackageReference "ios-snapshot-test-case" */;
+			productName = iOSSnapshotTestCase;
+		};
+		5A61EC1DAD89160251815DEC /* ARTiledImageView */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ARTiledImageView;
+		};
+		E7808B03C0D114EAAD808BB9 /* ARTiledImageView */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ARTiledImageView;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3CB0E6CB18C8B9E2009CE8DB /* Project object */;
 }

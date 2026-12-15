@@ -3,6 +3,12 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      record:
+        description: Record snapshot references instead of comparing them
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -17,27 +23,28 @@ jobs:
           - { os: macos-26, xcode: '26' }
     steps:
       - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.4'
-          bundler-cache: true
       - uses: actions/cache@v6
         with:
-          path: Pods
-          key: pods-${{ runner.os }}-${{ hashFiles('Podfile.lock') }}
-      - run: bundle exec pod install
+          path: SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('Package.swift', 'Demo.xcodeproj/project.pbxproj') }}
       - name: Select simulator
         run: |
-          udid=$(xcrun simctl list devices available iPhone | grep -m1 -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')
-          xcrun simctl list devices available iPhone
+          udid=$(xcrun simctl list devices available "iPhone 17 Pro" | grep -m1 -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
       - name: Test
+        continue-on-error: ${{ inputs.record == true }}
         env:
+          TEST_RUNNER_RECORD_SNAPSHOTS: ${{ inputs.record && '1' || '' }}
           TEST_RUNNER_IMAGE_DIFF_DIR: ${{ github.workspace }}/failed-snapshots
-        run: xcodebuild test -workspace ARTiledImageView.xcworkspace -scheme Demo -destination "id=$SIMULATOR_UDID" CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild test -project Demo.xcodeproj -scheme Demo -destination "id=$SIMULATOR_UDID" -clonedSourcePackagesDirPath SourcePackages CODE_SIGNING_ALLOWED=NO
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-snapshots
           path: failed-snapshots
-          if-no-files-found: warn
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        if: inputs.record == true
+        with:
+          name: reference-images
+          path: IntegrationTests/ReferenceImages

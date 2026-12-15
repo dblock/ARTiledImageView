@@ -6,10 +6,10 @@
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARTiledImageScrollView.h"
-#import "ARTiledImageView.h"
-#import "ARImageBackedTiledView.h"
-#import "ARTiledImageViewDataSource.h"
+#import <ARTiledImageView/ARTiledImageScrollView.h>
+#import <ARTiledImageView/ARTiledImageView.h>
+#import <ARTiledImageView/ARImageBackedTiledView.h>
+#import <ARTiledImageView/ARTiledImageViewDataSource.h>
 #import <SDWebImage/UIImageView+WebCache.h>
 
 const CGFloat ARTiledImageScrollViewDefaultZoomStep = 1.5;

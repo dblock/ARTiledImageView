@@ -23,3 +23,7 @@ Gemfile.lock
 Pods
 .idea/
 *.xcworkspace
+SourcePackages
+failed-snapshots
+.build
+.swiftpm

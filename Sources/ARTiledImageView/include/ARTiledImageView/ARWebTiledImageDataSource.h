@@ -1,18 +1,18 @@
 //
-//  ARLocalTiledImageDataSource.h
+//  ARWebTiledImageDataSource.h
 //  ARTiledImageView
 //
 //  Created by Daniel Doubrovkine on 3/10/14.
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
 #import "ARTiledImageViewDataSource.h"
 
 /**
- *  An implementation of the ARTiledImageViewDataSource protocol that supports retrieving tiles from local storage.
+ *  An implementation of the ARTiledImageViewDataSource protocol that supports retrieving tiles from a remote HTTP server.
  */
-@interface ARLocalTiledImageDataSource : NSObject <ARTiledImageViewDataSource>
+@interface ARWebTiledImageDataSource : NSObject <ARTiledImageViewDataSource>
 
 /// Maximum height of the tiled image.
 @property (nonatomic) NSInteger maxTiledHeight;
@@ -21,8 +21,8 @@
 
 /// Maximum tile width or height. Tiles are square except on edges.
 @property (nonatomic) NSInteger tileSize;
-/// The path from which to retrieve tiles.
-@property (nonatomic, copy) NSString *tileBasePath;
+/// The base URL from which to retrieve tiles.
+@property (nonatomic) NSURL *tileBaseURL;
 /// Tile format, eg. "jpg".
 @property (nonatomic, copy) NSString *tileFormat;
 

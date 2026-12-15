@@ -6,7 +6,7 @@
 //  Copyright (c) 2014 http://artsy.net. All rights reserved.
 //
 
-#import "ARImageBackedTiledView.h"
+#import <ARTiledImageView/ARImageBackedTiledView.h>
 
 @implementation ARImageBackedTiledView
 

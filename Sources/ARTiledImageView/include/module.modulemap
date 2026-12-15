@@ -1,0 +1,4 @@
+module ARTiledImageView {
+    umbrella "ARTiledImageView"
+    export *
+}

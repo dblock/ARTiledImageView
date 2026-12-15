@@ -2,53 +2,53 @@
 //  ARWebTiledImageDataSourceTests.m
 //  ARTiledImageView
 //
-//  Created by Daniel Doubrovkine on 3/15/14.
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARWebTiledImageDataSource.h"
+#import <ARTiledImageView/ARWebTiledImageDataSource.h>
 
-SpecBegin(ARWebTiledImageDataSourceTests)
+@interface ARWebTiledImageDataSourceTests : XCTestCase
+@property (nonatomic, strong) ARWebTiledImageDataSource *ds;
+@end
 
-__block ARWebTiledImageDataSource *ds = nil;
+@implementation ARWebTiledImageDataSourceTests
 
-beforeEach(^{
-    ds = [[ARWebTiledImageDataSource alloc] init];
-    ds.maxTiledHeight = 5389;
-    ds.maxTiledWidth = 5000;
-    ds.minTileLevel = 11;
-    ds.maxTileLevel = 13;
-    ds.tileSize = 512;
-    ds.tileFormat = @"jpg";
-    ds.tileBaseURL = [NSURL URLWithString:@"https://example.com/tiles"];
-});
+- (void)setUp
+{
+    [super setUp];
+    self.ds = [[ARWebTiledImageDataSource alloc] init];
+    self.ds.maxTiledHeight = 5389;
+    self.ds.maxTiledWidth = 5000;
+    self.ds.minTileLevel = 11;
+    self.ds.maxTileLevel = 13;
+    self.ds.tileSize = 512;
+    self.ds.tileFormat = @"jpg";
+    self.ds.tileBaseURL = [NSURL URLWithString:@"https://example.com/tiles"];
+}
 
-it(@"tiledImageView:urlForImageTileAtLevel:level:x:y:", ^{
-    expect([ds tiledImageView:nil urlForImageTileAtLevel:1 x:2 y:3]).to.equal([NSURL URLWithString:@"https://example.com/tiles/1/2_3.jpg"]);
-});
+- (void)testUrlForImageTile
+{
+    XCTAssertEqualObjects([self.ds tiledImageView:nil urlForImageTileAtLevel:1 x:2 y:3], [NSURL URLWithString:@"https://example.com/tiles/1/2_3.jpg"]);
+}
 
-pending(@"tiledImageView:imageTileForLevel:level:x:y:", ^{
+- (void)testImageSize
+{
+    XCTAssertTrue(CGSizeEqualToSize([self.ds imageSizeForImageView:nil], CGSizeMake(5000, 5389)));
+}
 
-});
+- (void)testTileSize
+{
+    XCTAssertTrue(CGSizeEqualToSize([self.ds tileSizeForImageView:nil], CGSizeMake(512, 512)));
+}
 
-pending(@"didDownloadTiledImage:atURL:", ^{
+- (void)testMinimumImageZoomLevel
+{
+    XCTAssertEqual([self.ds minimumImageZoomLevelForImageView:nil], 11);
+}
 
-});
+- (void)testMaximumImageZoomLevel
+{
+    XCTAssertEqual([self.ds maximumImageZoomLevelForImageView:nil], 13);
+}
 
-it(@"imageSizeForImageView:", ^{
-    expect([ds imageSizeForImageView:nil]).to.equal(CGSizeMake(5000, 5389));
-});
-
-it(@"tileSizeForImageView:", ^{
-    expect([ds tileSizeForImageView:nil]).to.equal(CGSizeMake(512, 512));
-});
-
-it(@"minimumImageZoomLevelForImageView:", ^{
-    expect([ds minimumImageZoomLevelForImageView:nil]).to.equal(11);
-});
-
-it(@"maximumImageZoomLevelForImageView:", ^{
-    expect([ds maximumImageZoomLevelForImageView:nil]).to.equal(13);
-});
-
-SpecEnd
+@end

@@ -6,8 +6,8 @@
 //  Copyright (c) 2014 Artsy. All rights reserved.
 //
 
-#import "ARTiledImageView.h"
-#import "ARTile.h"
+#import <ARTiledImageView/ARTiledImageView.h>
+#import <ARTiledImageView/ARTile.h>
 #import <QuartzCore/CATiledLayer.h>
 #import <SDWebImage/UIImageView+WebCache.h>
 
