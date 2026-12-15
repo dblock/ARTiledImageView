@@ -1,0 +1,16 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: major, minor, patch, or an exact version. Empty uses the version in the changelog heading.
+        type: string
+        default: ''
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: dblock/swift-package-release/.github/workflows/release.yml@0.1.0
+    with:
+      bump: ${{ inputs.bump }}
+      spr-ref: 0.1.0

@@ -1,0 +1,5 @@
+{
+  "versionReferences": [{ "file": "ARTiledImageView.podspec", "pattern": "s\\.version\\s*=\\s*\"([^\"]+)\"" }],
+  "releaseReferences": [{ "file": "README.md", "pattern": "from: \"([^\"]+)\"" }],
+  "destinations": ["github", "swift-package-index"]
+}
