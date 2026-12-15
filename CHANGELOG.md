@@ -7,6 +7,7 @@
 * [#25](https://github.com/dblock/ARTiledImageView/pull/25): Require iOS 12 or newer, the oldest iOS that current Xcode builds for - [@dblock](https://github.com/dblock).
 * [#26](https://github.com/dblock/ARTiledImageView/pull/26): Replace CocoaPods with Swift Package Manager, add `Package.swift`, and move the tests to XCTest and iOSSnapshotTestCase - [@dblock](https://github.com/dblock).
 * [#27](https://github.com/dblock/ARTiledImageView/pull/27): Default the tile size of the bundled data sources to 512 and don't draw with a zero tile size, [#4](https://github.com/dblock/ARTiledImageView/issues/4) - [@dblock](https://github.com/dblock).
+* [#28](https://github.com/dblock/ARTiledImageView/pull/28): Show a border and the rect of a tile in the Xcode Quick Look preview of an `ARTile`, [#3](https://github.com/dblock/ARTiledImageView/issues/3) - [@dblock](https://github.com/dblock).
 
 ## 1.2.2 (05/11/2014)
 

@@ -26,9 +26,30 @@
     [self.tileImage drawInRect:rect blendMode:blendMode alpha:alpha];
 }
 
-- (id)debugQuickLookObject 
+// The tile image with a border and the tile's rect, for Xcode's Quick Look.
+- (id)debugQuickLookObject
 {
-    return self.tileImage;
+    UIImage *image = self.tileImage;
+    if (!image) {
+        return nil;
+    }
+
+    UIGraphicsBeginImageContextWithOptions(image.size, NO, image.scale);
+    [image drawAtPoint:CGPointZero];
+
+    CGRect bounds = CGRectMake(0, 0, image.size.width, image.size.height);
+    [[UIColor redColor] setStroke];
+    UIBezierPath *border = [UIBezierPath bezierPathWithRect:CGRectInset(bounds, 0.5, 0.5)];
+    border.lineWidth = 1;
+    [border stroke];
+
+    NSString *label = NSStringFromCGRect(self.tileRect);
+    NSDictionary *attributes = @{ NSFontAttributeName : [UIFont boldSystemFontOfSize:12], NSForegroundColorAttributeName : [UIColor redColor] };
+    [label drawAtPoint:CGPointMake(4, 4) withAttributes:attributes];
+
+    UIImage *preview = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return preview;
 }
 
 
