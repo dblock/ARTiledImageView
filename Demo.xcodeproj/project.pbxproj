@@ -37,6 +37,7 @@
 		739F4D67CA1A8A0A2B1BC36A /* ARTiledImageView in Frameworks */ = {isa = PBXBuildFile; productRef = 5A61EC1DAD89160251815DEC /* ARTiledImageView */; };
 		85AA4A9C3C789568096863B0 /* ARTiledImageView in Frameworks */ = {isa = PBXBuildFile; productRef = E7808B03C0D114EAAD808BB9 /* ARTiledImageView */; };
 		8E473D38C8574710A7F587E1 /* ARSnapshotTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 3FCA137A9F424A019346ECAB /* ARSnapshotTestCase.m */; };
+		EA1C2636D3125D5F03734B50 /* ARTileTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F47DB5FB2AC22B0CA168AA39 /* ARTileTests.m */; };
 		FAC20C2152A2ECF619E8865C /* ARStubTileURLProtocol.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C71721ADD26EB06607E8BE /* ARStubTileURLProtocol.m */; };
 /* End PBXBuildFile section */
 
@@ -89,6 +90,7 @@
 		60893D65196EDFD3009C23E8 /* ARTiledImageScrollViewTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageScrollViewTests.m; sourceTree = "<group>"; };
 		60A4AF9F20E3E30C009CA06F /* ARTiledImageView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ARTiledImageView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C76640D47EBC45ABDE45CA80 /* ARSnapshotTestCase.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = ARSnapshotTestCase.h; sourceTree = "<group>"; };
+		F47DB5FB2AC22B0CA168AA39 /* ARTileTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ARTileTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -196,6 +198,7 @@
 				01C71721ADD26EB06607E8BE /* ARStubTileURLProtocol.m */,
 				C76640D47EBC45ABDE45CA80 /* ARSnapshotTestCase.h */,
 				48CE16ED797267003BF3F3D3 /* ARStubTileURLProtocol.h */,
+				F47DB5FB2AC22B0CA168AA39 /* ARTileTests.m */,
 			);
 			path = IntegrationTests;
 			sourceTree = "<group>";
@@ -344,6 +347,7 @@
 				3CB8E36818D4DEA40023AB71 /* ARWebTiledImageDataSourceTests.m in Sources */,
 				8E473D38C8574710A7F587E1 /* ARSnapshotTestCase.m in Sources */,
 				FAC20C2152A2ECF619E8865C /* ARStubTileURLProtocol.m in Sources */,
+				EA1C2636D3125D5F03734B50 /* ARTileTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
