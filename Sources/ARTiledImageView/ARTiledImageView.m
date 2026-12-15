@@ -38,7 +38,11 @@
     _dataSource = dataSource;
 
     CATiledLayer *layer = (id) [self layer];
-    layer.tileSize = [_dataSource tileSizeForImageView:self];
+    CGSize tileSize = [_dataSource tileSizeForImageView:self];
+    // A zero tile size crashes Core Animation when it renders the layer.
+    if (tileSize.width > 0 && tileSize.height > 0) {
+        layer.tileSize = tileSize;
+    }
 
     NSInteger min = [_dataSource minimumImageZoomLevelForImageView:self];
     NSInteger max = [_dataSource maximumImageZoomLevelForImageView:self];
@@ -84,6 +88,9 @@
     CGFloat _scaleY = CGContextGetCTM(context).d;
 
     CGSize tileSize = [self.dataSource tileSizeForImageView:self];
+    if (tileSize.width <= 0 || tileSize.height <= 0) {
+        return;
+    }
 
     //
     // Even at scales lower than 100%, we are drawing into a rect in the coordinate system of the full

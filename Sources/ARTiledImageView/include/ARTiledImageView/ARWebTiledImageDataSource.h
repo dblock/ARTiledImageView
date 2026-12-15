@@ -20,6 +20,7 @@
 @property (nonatomic) NSInteger maxTiledWidth;
 
 /// Maximum tile width or height. Tiles are square except on edges.
+/// The side of a square tile, 512 unless set.
 @property (nonatomic) NSInteger tileSize;
 /// The base URL from which to retrieve tiles.
 @property (nonatomic) NSURL *tileBaseURL;

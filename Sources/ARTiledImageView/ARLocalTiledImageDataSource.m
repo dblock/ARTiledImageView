@@ -11,6 +11,16 @@
 
 @implementation ARLocalTiledImageDataSource
 
+- (instancetype)init
+{
+    self = [super init];
+    if (self) {
+        _tileSize = ARTiledImageViewDefaultTileSize;
+    }
+    return self;
+}
+
+
 - (UIImage *)tiledImageView:(ARTiledImageView *)imageView imageTileForLevel:(NSInteger)level x:(NSInteger)x y:(NSInteger)y
 {
     NSString *filename = [NSString stringWithFormat:@"%@/%@/%@_%@.%@", self.tileBasePath, @(level), @(x), @(y), self.tileFormat];

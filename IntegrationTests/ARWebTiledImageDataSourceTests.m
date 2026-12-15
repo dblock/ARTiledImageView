@@ -51,4 +51,10 @@
     XCTAssertEqual([self.ds maximumImageZoomLevelForImageView:nil], 13);
 }
 
+- (void)testDefaultTileSize
+{
+    ARWebTiledImageDataSource *ds = [[ARWebTiledImageDataSource alloc] init];
+    XCTAssertTrue(CGSizeEqualToSize([ds tileSizeForImageView:nil], CGSizeMake(512, 512)));
+}
+
 @end

@@ -23,4 +23,17 @@
     XCTAssertTrue(CGSizeEqualToSize(imageView.frame.size, minimumSize));
 }
 
+// A data source without a tile size used to crash Core Animation and divide by zero when drawing.
+- (void)testDrawsWithoutATileSize
+{
+    ARLocalTiledImageDataSource *ds = [[ARLocalTiledImageDataSource alloc] init];
+    ds.tileSize = 0;
+    ds.maxTiledHeight = 400;
+    ds.maxTiledWidth = 500;
+    ARTiledImageView *imageView = [[ARTiledImageView alloc] initWithDataSource:ds];
+    UIGraphicsBeginImageContext(imageView.frame.size);
+    XCTAssertNoThrow([imageView drawRect:imageView.bounds]);
+    UIGraphicsEndImageContext();
+}
+
 @end
