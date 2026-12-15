@@ -10,6 +10,9 @@
 
 @class ARTiledImageView;
 
+/// The tile size of the bundled data sources when none is set.
+static const NSInteger ARTiledImageViewDefaultTileSize = 512;
+
 /**
  *  An ARTiledMapView data source.
  */

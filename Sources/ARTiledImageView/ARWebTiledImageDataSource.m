@@ -11,6 +11,16 @@
 
 @implementation ARWebTiledImageDataSource
 
+- (instancetype)init
+{
+    self = [super init];
+    if (self) {
+        _tileSize = ARTiledImageViewDefaultTileSize;
+    }
+    return self;
+}
+
+
 - (NSURL *)tiledImageView:(ARTiledImageView *)imageView urlForImageTileAtLevel:(NSInteger)level x:(NSInteger)x y:(NSInteger)y
 {
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@/%@_%@.%@", self.tileBaseURL.absoluteString, @(level), @(x), @(y), self.tileFormat]];
