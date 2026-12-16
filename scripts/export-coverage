@@ -1,0 +1,41 @@
+#!/bin/bash
+# Exports the coverage of the library sources from a test run to coverage.lcov, and prints a report.
+# The tests write one profile per instrumented image into profraw/, see TEST_RUNNER_LLVM_PROFILE_FILE in the test workflow, because a single shared profile is overwritten by whichever image exits last.
+set -euo pipefail
+
+derived="${1:-DerivedData}"
+products="$derived/Build/Products/Debug-iphonesimulator"
+raw="${2:-profraw}"
+
+find "$raw" -type f | head -20
+xcrun llvm-profdata merge -sparse "$raw"/*.profraw -o coverage.profdata
+
+sources=()
+while IFS= read -r source; do
+  sources+=("$source")
+done < <(git ls-files 'Sources/ARTiledImageView/*.m' | sed "s|^|$PWD/|")
+
+# The library is linked into the test host app, or into a framework copied into the app, the test bundle, and the products. Use the binary with the most covered lines.
+best=""
+best_lines=-1
+for binary in "$products/Demo.app/Demo" "$products/Demo.app/Demo.debug.dylib" \
+  "$products"/Demo.app/PlugIns/IntegrationTests.xctest/IntegrationTests \
+  "$products"/Demo.app/Frameworks/ARTiledImageView_*.framework/ARTiledImageView_* \
+  "$products"/Demo.app/PlugIns/*.xctest/Frameworks/ARTiledImageView_*.framework/ARTiledImageView_* \
+  "$products"/PackageFrameworks/ARTiledImageView_*.framework/ARTiledImageView_*; do
+  [ -f "$binary" ] || continue
+  lines="$(xcrun llvm-cov export -format=lcov -instr-profile coverage.profdata "$binary" "${sources[@]}" | awk -F: '/^SF:/ { library = ($0 ~ /\/Sources\/ARTiledImageView\//) } library && /^LH:/ { total += $2 } END { print total + 0 }')"
+  echo "Covered lines in ${binary#"$products"/}: $lines"
+  if [ "$lines" -gt "$best_lines" ]; then
+    best="$binary"
+    best_lines="$lines"
+  fi
+done
+
+if [ -z "$best" ] || [ "$best_lines" -le 0 ]; then
+  echo "Found no coverage of the ARTiledImageView sources." >&2
+  exit 1
+fi
+
+xcrun llvm-cov export -format=lcov -instr-profile coverage.profdata "$best" "${sources[@]}" > coverage.lcov
+xcrun llvm-cov report -instr-profile coverage.profdata "$best" "${sources[@]}" | grep -E 'Filename|Sources/ARTiledImageView|TOTAL' | cut -c1-200

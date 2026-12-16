@@ -11,6 +11,7 @@ on:
         default: false
 permissions:
   contents: read
+  checks: write
 jobs:
   test:
     name: Test (${{ matrix.entry.xcode }})
@@ -35,8 +36,19 @@ jobs:
         continue-on-error: ${{ inputs.record == true }}
         env:
           TEST_RUNNER_RECORD_SNAPSHOTS: ${{ inputs.record && '1' || '' }}
+          TEST_RUNNER_LLVM_PROFILE_FILE: ${{ github.workspace }}/profraw/%m.profraw
           TEST_RUNNER_IMAGE_DIFF_DIR: ${{ github.workspace }}/failed-snapshots
-        run: xcodebuild test -project Demo.xcodeproj -scheme Demo -destination "id=$SIMULATOR_UDID" -clonedSourcePackagesDirPath SourcePackages CODE_SIGNING_ALLOWED=NO
+        run: |
+          # shellcheck disable=SC2016 # $(inherited) is an Xcode build setting reference.
+          xcodebuild test -project Demo.xcodeproj -scheme Demo -destination "id=$SIMULATOR_UDID" -clonedSourcePackagesDirPath SourcePackages -derivedDataPath DerivedData -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO 'OTHER_LDFLAGS=$(inherited) -fprofile-instr-generate'
+      - name: Export coverage
+        if: ${{ success() && inputs.record != true }}
+        run: scripts/export-coverage
+      - name: Report coverage
+        if: ${{ success() && inputs.record != true }}
+        uses: coverallsapp/github-action@v2
+        with:
+          file: coverage.lcov
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
