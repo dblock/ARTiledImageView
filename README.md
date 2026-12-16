@@ -60,7 +60,7 @@ https://github.com/dblock/ARTiledImageView
 Or add it to the dependencies of your `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/dblock/ARTiledImageView.git", from: "1.3.0")
+.package(url: "https://github.com/dblock/ARTiledImageView.git", from: "2.0.0")
 ```
 
 Then import the headers.
