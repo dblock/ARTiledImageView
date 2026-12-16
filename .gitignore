@@ -27,3 +27,8 @@ SourcePackages
 failed-snapshots
 .build
 .swiftpm
+
+# Coverage
+coverage.lcov
+profraw/
+coverage.profdata

@@ -1,6 +1,6 @@
 # ARTiledImageView
 
-[![Test](https://github.com/dblock/ARTiledImageView/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/ARTiledImageView/actions/workflows/test.yml)
+[![Test](https://github.com/dblock/ARTiledImageView/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/ARTiledImageView/actions/workflows/test.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/ARTiledImageView/badge.svg?branch=master)](https://coveralls.io/github/dblock/ARTiledImageView?branch=master)
 
 ## Demo
 
