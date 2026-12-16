@@ -1,5 +1,7 @@
 ## 2.0.1 (Next)
 
+* [#31](https://github.com/dblock/ARTiledImageView/pull/31): Build only the active architecture, without dSYM files or an index store, in CI - [@dblock](https://github.com/dblock).
+
 ## 2.0.0 (2026/12/16)
 
 * [#21](https://github.com/dblock/ARTiledImageView/pull/21): Upgrade to SDWebImage 5, requires iOS 9 or newer - [@lexuanquynh](https://github.com/lexuanquynh).
