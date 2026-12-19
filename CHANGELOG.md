@@ -3,6 +3,7 @@
 * [#30](https://github.com/dblock/ARTiledImageView/pull/30): Report code coverage to Coveralls from the test workflow - [@dblock](https://github.com/dblock).
 * [#33](https://github.com/dblock/ARTiledImageView/pull/33): Release with swift-package-release 0.2.0 - [@dblock](https://github.com/dblock).
 * [#34](https://github.com/dblock/ARTiledImageView/pull/34): Improve test coverage of the scroll view gestures and zoom, tile drawing and downloading, and the web tile cache - [@dblock](https://github.com/dblock).
+* [#35](https://github.com/dblock/ARTiledImageView/pull/35): Retry snapshot tests for a few seconds, instead of failing when a slow runner snapshots a view before its tiles have drawn - [@dblock](https://github.com/dblock).
 
 ## 2.0.0 (2026/12/16)
 
