@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F60718293A4B04 /* ARTiledImageViewDrawingTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B03 /* ARTiledImageViewDrawingTests.m */; };
+		A1B2C3D4E5F60718293A4B02 /* ARTiledImageScrollViewInteractionTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B01 /* ARTiledImageScrollViewInteractionTests.m */; };
 		3C7F86CD18CE609200F7091A /* ARTiledImageDemoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3C7F86CC18CE609200F7091A /* ARTiledImageDemoViewController.m */; };
 		3CB0E6D718C8B9E2009CE8DB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CB0E6D618C8B9E2009CE8DB /* Foundation.framework */; };
 		3CB0E6D918C8B9E2009CE8DB /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CB0E6D818C8B9E2009CE8DB /* CoreGraphics.framework */; };
@@ -52,6 +54,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A1B2C3D4E5F60718293A4B03 /* ARTiledImageViewDrawingTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageViewDrawingTests.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B01 /* ARTiledImageScrollViewInteractionTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageScrollViewInteractionTests.m; sourceTree = "<group>"; };
 		01C71721ADD26EB06607E8BE /* ARStubTileURLProtocol.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ARStubTileURLProtocol.m; sourceTree = "<group>"; };
 		3C7F86CB18CE609200F7091A /* ARTiledImageDemoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ARTiledImageDemoViewController.h; sourceTree = "<group>"; };
 		3C7F86CC18CE609200F7091A /* ARTiledImageDemoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ARTiledImageDemoViewController.m; sourceTree = "<group>"; };
@@ -199,6 +203,8 @@
 				C76640D47EBC45ABDE45CA80 /* ARSnapshotTestCase.h */,
 				48CE16ED797267003BF3F3D3 /* ARStubTileURLProtocol.h */,
 				F47DB5FB2AC22B0CA168AA39 /* ARTileTests.m */,
+				A1B2C3D4E5F60718293A4B03 /* ARTiledImageViewDrawingTests.m */,
+				A1B2C3D4E5F60718293A4B01 /* ARTiledImageScrollViewInteractionTests.m */,
 			);
 			path = IntegrationTests;
 			sourceTree = "<group>";
@@ -348,6 +354,8 @@
 				8E473D38C8574710A7F587E1 /* ARSnapshotTestCase.m in Sources */,
 				FAC20C2152A2ECF619E8865C /* ARStubTileURLProtocol.m in Sources */,
 				EA1C2636D3125D5F03734B50 /* ARTileTests.m in Sources */,
+				A1B2C3D4E5F60718293A4B04 /* ARTiledImageViewDrawingTests.m in Sources */,
+				A1B2C3D4E5F60718293A4B02 /* ARTiledImageScrollViewInteractionTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

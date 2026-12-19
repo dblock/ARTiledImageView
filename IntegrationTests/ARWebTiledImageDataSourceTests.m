@@ -57,4 +57,31 @@
     XCTAssertTrue(CGSizeEqualToSize([ds tileSizeForImageView:nil], CGSizeMake(512, 512)));
 }
 
+- (void)testDownloadedTilesAreReadFromTheCache
+{
+    NSString *name = [NSUUID UUID].UUIDString;
+    self.ds.tileBaseURL = [NSURL URLWithString:[NSString stringWithFormat:@"https://example.com/%@", name]];
+    XCTAssertNil([self.ds tiledImageView:nil imageTileForLevel:12 x:3 y:4]);
+
+    UIGraphicsBeginImageContext(CGSizeMake(16, 16));
+    [[UIColor redColor] setFill];
+    UIRectFill(CGRectMake(0, 0, 16, 16));
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+
+    NSURL *url = [self.ds tiledImageView:nil urlForImageTileAtLevel:12 x:3 y:4];
+    [self.ds tiledImageView:nil didDownloadTiledImage:image atURL:url];
+
+    UIImage *cached = [self.ds tiledImageView:nil imageTileForLevel:12 x:3 y:4];
+    XCTAssertTrue([cached isKindOfClass:[UIImage class]]);
+    XCTAssertTrue(CGSizeEqualToSize(cached.size, image.size));
+    // Other tiles are still missing.
+    XCTAssertNil([self.ds tiledImageView:nil imageTileForLevel:12 x:3 y:5]);
+
+    NSURL *caches = [[NSFileManager defaultManager] URLsForDirectory:NSCachesDirectory inDomains:NSUserDomainMask].lastObject;
+    NSCharacterSet *invalid = [[NSCharacterSet alphanumericCharacterSet] invertedSet];
+    NSString *directory = [[self.ds.tileBaseURL.absoluteString componentsSeparatedByCharactersInSet:invalid] componentsJoinedByString:@"_"];
+    [[NSFileManager defaultManager] removeItemAtURL:[caches URLByAppendingPathComponent:directory] error:nil];
+}
+
 @end
