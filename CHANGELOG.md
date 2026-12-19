@@ -1,6 +1,7 @@
 ## 2.0.1 (Next)
 
 * [#30](https://github.com/dblock/ARTiledImageView/pull/30): Report code coverage to Coveralls from the test workflow - [@dblock](https://github.com/dblock).
+* [#33](https://github.com/dblock/ARTiledImageView/pull/33): Release with swift-package-release 0.2.0 - [@dblock](https://github.com/dblock).
 
 ## 2.0.0 (2026/12/16)
 
