@@ -1,0 +1,14 @@
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+    # The release workflow and its `spr-ref` input must be on the same version.
+    # Dependabot can't update `spr-ref`, so both are updated by hand.
+    ignore:
+      - dependency-name: "dblock/swift-package-release*"

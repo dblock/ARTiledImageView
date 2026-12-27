@@ -15,6 +15,8 @@ Swift Package Manager resolves a version from a Git tag, so a release is a tag a
 
 The workflow pushes straight to `master`. The branch ruleset forbids force pushes and deletion and has no pull request requirement for this reason. Ordinary development still goes through pull requests.
 
+To upgrade swift-package-release, change the commit and version comment of the `uses:` line and the `spr-ref` input in `.github/workflows/release.yml` together. Dependabot updates the other actions, but it ignores this one because it cannot change `spr-ref`.
+
 To check a release without changing anything, build `spr` from a [release of swift-package-release](https://github.com/dblock/swift-package-release/releases) and run `spr release --dry-run` from a clean checkout of `master` at the tip of `origin`.
 
 ## Swift Package Index
