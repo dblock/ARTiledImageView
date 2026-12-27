@@ -10,7 +10,7 @@ permissions:
   contents: write
 jobs:
   release:
-    uses: dblock/swift-package-release/.github/workflows/release.yml@0.2.0
+    uses: dblock/swift-package-release/.github/workflows/release.yml@3eb802820e7c8764c23ee621aaf03921407bb458 # 0.2.0
     with:
       bump: ${{ inputs.bump }}
       spr-ref: 0.2.0
